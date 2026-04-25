@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayu Sport</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #020617;
+    }
+
+    h1 {
+      margin: 0;
+      color: #22c55e;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #22c55e;
+      color: black;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .video-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .video {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .affiliate-link {
+      display: block;
+      margin: 10px 0;
+      color: #22c55e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .affiliate-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #020617;
+      color: #64748b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ayu Sport</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#videos">Videos</a>
+    <a href="#about">About</a>
+    <a href="#shop">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h2>Football Highlights & Crazy Moments ⚽</h2>
+  <p>Watch the best skills, goals, and funny football clips.</p>
+  <a class="btn" href="#videos">Watch Now</a>
+</section>
+
+<section id="videos" class="section">
+  <h2>Latest Videos</h2>
+  <div class="video-container" id="videoContainer">
+    <!-- Videos will be inserted dynamically -->
+  </div>
+</section>
+
+<section id="shop" class="section">
+  <h2>Recommended Gear</h2>
+  <a class="affiliate-link" href="https://www.amazon.com/dp/PRODUCT_ID_1?tag=YOUR_AFFILIATE_ID" target="_blank">Messi Football Boots</a>
+  <a class="affiliate-link" href="https://www.amazon.com/dp/PRODUCT_ID_2?tag=YOUR_AFFILIATE_ID" target="_blank">Adidas Football Jersey</a>
+  <a class="affiliate-link" href="https://www.amazon.com/dp/PRODUCT_ID_3?tag=YOUR_AFFILIATE_ID" target="_blank">Football Training Ball</a>
+</section>
+
+<section id="about" class="section">
+  <h2>About Me</h2>
+  <p>I create football content, edits, and viral shorts. Follow my videos and get the latest tips, skills, and crazy moments.</p>
+</section>
+
+<footer>
+  <p>© 2026 Ayu Sport. All rights reserved.</p>
+</footer>
+
+<script>
+  const videos = [
+    {type: "youtube", url: "https://www.youtube.com/embed/VIDEO_ID_1"},
+    {type: "youtube", url: "https://www.youtube.com/embed/VIDEO_ID_2"},
+    {type: "tiktok", url: "https://www.tiktok.com/@username/video/VIDEO_ID_1"},
+    {type: "tiktok", url: "https://www.tiktok.com/@username/video/VIDEO_ID_2"}
+  ];
+
+  const container = document.getElementById('videoContainer');
+
+  videos.forEach(video => {
+    if(video.type === 'youtube') {
+      let iframe = document.createElement('iframe');
+      iframe.className = 'video';
+      iframe.src = video.url;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      container.appendChild(iframe);
+    } else if(video.type === 'tiktok') {
+      let blockquote = document.createElement('blockquote');
+      blockquote.className = 'tiktok-embed';
+      blockquote.setAttribute('cite', video.url);
+      blockquote.setAttribute('data-video-id', video.url.split('/').pop());
+      blockquote.style = 'max-width: 300px; min-width: 325px; margin:0;';
+      blockquote.innerHTML = '<section></section>';
+      container.appendChild(blockquote);
+
+      if(!document.getElementById('tiktokScript')) {
+        let script = document.createElement('script');
+        script.id = 'tiktokScript';
+        script.async = true;
+        script.src = 'https://www.tiktok.com/embed.js';
+        document.body.appendChild(script);
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
